@@ -4,7 +4,7 @@ From 7 April 2022 on, for releases git tags are used which conform to `<version>
 
 The `<release>` is comprised of `{alpha|beta|release}` postfixed with a natural number, e.g., `beta3`.  `{alpha|beta|release}` indicates the status of the software.  Other identifiers such as `adud` may be used to *not* trigger a build at GitHub and OBS, when configured accordingly.
 
-Because alpha, beta and release versions are tagged the same (just `<version>`), the version number must be stubbornly increased for GitHub for all {alpha|beta|release} versions to achieve the correct order of releases, while the SailfishOS-OBS will do that automatically, but separately for each OBS repository!
+Because alpha, beta and release versions are tagged the same (just `<version>`), the version number must be stubbornly increased for GitHub for all {alpha|beta|release} versions to achieve the correct order of releases; i.e., solely increasing the `<release>` is not sufficient!
 
 
 ### Requirements
