@@ -1,9 +1,9 @@
 ### Summary
 
-From 29 March 2022 on, for releases git tags are being used which conform to `sfosX.Y[.Z]_release/<version>-<release>`, e.g., `sfos4.2_release/0.3.0-5` as a tag name, which results at Jolla's OBS ([build.sailfishos.org](https://build.sailfishos.org/)) in, e.g., `harbour-storeman-0.3.0-1.13.1.jolla.armv7hl.rpm` as the resulting RPM file name, with its spec file initially containing `Version: 0.3.0` and `Release: sfos4.2_release5`, but the release is overwritten later in the build process.
+From 7 April 2022 on, for releases git tags are being used which conform to `sfosX.Y[.Z]_/<version>-releaseN`, e.g., `sfos4.2_/0.3.0-release5` as a tag name, which results at Jolla's OBS ([build.sailfishos.org](https://build.sailfishos.org/)) in, e.g., `harbour-storeman-0.3.0-1.13.1.jolla.armv7hl.rpm` as the resulting RPM file name, with its spec file initially containing `Version: 0.3.0` and `Release: sfos4.2_release5`, but the release is overwritten later in the build process.
 
-Similarly alpha or beta versions are tagged as `sfosX.Y[.Z]_{alpha|beta}/<version>-<release>` (e.g., `sfos4.2_beta/0.3.0-5`), which results at Jolla's OBS in, e.g., `harbour-storeman-0.3.0-1.7.1.jolla.armv7hl.rpm`.<br />
-Note that the release number must bye stubbornly increased for GitHub for all {alpha|beta|release} versions to achieve the correct order of releases, while the SailfishOS-OBS will do that automatically, but separately for each OBS repository!
+Similarly alpha or beta versions are tagged as `sfosX.Y[.Z]_/<version>-{alpha|beta}N` (e.g., `sfos4.2_/0.3.0-beta5`), which results at Jolla's OBS in, e.g., `harbour-storeman-0.3.0-1.7.1.jolla.armv7hl.rpm`.<br />
+Note that the release number must by stubbornly increased for GitHub for all {alpha|beta|release} versions to achieve the correct order of releases, while the SailfishOS-OBS will do that automatically, but separately for each OBS repository!
 
 The `sfosX.Y[.Z]` denotes the branch in which the tag is set and the `{alpha|beta|release}` the status of the software.  Hence other identifiers such as `abc` may be used to *not* trigger a build at GitHub and OBS.
 
