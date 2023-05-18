@@ -1,12 +1,24 @@
-### Summary
-
-From 7 April 2022 on, for releases git tags are used which conform to `<version>` being a [semantic version](https://semver.org/), e.g., `1.2.4` as a tag name, which results at Jolla's OBS ([build.sailfishos.org](https://build.sailfishos.org/) which provides solely the [`tar_git`](#analysis-of-tar_git) plug-in) in, e.g., `harbour-storeman-installer-1.2.4-1.13.1.jolla.armv7hl.rpm` as the resulting RPM file name, with its spec file initially containing `Version: 1.2.4` and `Release: <release>`, but the release is overwritten later in the build process.
-
-The `<release>` comprises one of `{alpha|beta|rc|release}` postfixed by a natural number greater or equal to 1, e.g., `beta3`.  `{alpha|beta|rc|release}` indicates the status of the software.  No other identifiers shall be used for any published version, but for the purpose of testing infrastructure other nonsensical identifiers as `adud` may be used, which do *not* trigger a build at GitHub and OBS, when configured accordingly; mind the sorting (`adud` < `alpha`).
-
-Because alpha, beta, rc (release candidate) and release versions are tagged the same (just `<version>`), the version number must be stubbornly increased in the spec file and the corresponding git tag for all {alpha|beta|rc|release} versions to achieve the correct order of releases; i.e., solely increasing the `<release>` is not sufficient!
+<sup>This is a adaptation of [the same page at the Storeman wiki](https://github.com/storeman-developers/harbour-storeman/wiki/Git-tag-format), with the details for the release branches omitted, because these are not applicable here.</sup>
 
 
-### Analysis of `tar_git`
+## Summary
 
-[Documented at the Storeman Wiki](https://github.com/storeman-developers/harbour-storeman/wiki/Git-tag-format#analysis-of-tar_git).
+From 18 May 2023 on, for releases Git tags are used which must conform to `releaseN/<version>`, with `<version>` being a semantic version the `Version:` tag is set to (i.e., content of `%{version}`), plus `releaseN` set for the RPM `Release:` tag (i.e., content of `%{release}`) with `N` being a natural number ≥ 1.  For example, `release5/0.3.1` is a valid release tag name, which results at the SailfishOS-OBS ([build.sailfishos.org](https://build.sailfishos.org/)) in, e.g., `harbour-storeman-installer-0.3.1-1.13.1.jolla.armv7hl.rpm` as the resulting RPM file name, with its spec file initially containing `Version: 0.3.1` and `Release: release5`, but the release string is overwritten later in the build process.
+
+Similarly alpha, beta or release candidate (rc) versions are tagged as `{alpha|beta|rc}N/<version>` (e.g., `beta5/0.3.0`) and `Release:` set to `{alpha|beta|rc}N`, which results at Jolla's SailfishOS-OBS in, e.g., `harbour-storeman-installer-0.3.0-1.7.1.jolla.armv7hl.rpm`.
+
+Note that the `Release:` field must always be altered for GitHub (i.e., no two `{alpha|beta|rc|release}N` releases are allowed to exist for the same `Version:`) to achieve the correct order of releases, while the SailfishOS-OBS will do that automatically, but separately for each OBS repository!
+
+`{alpha|beta|rc|release}` denotes the expected status of the software.  Hence other identifiers such as `adud` may be used to *not* trigger a build at GitHub and specific SailfishOS-OBS repositories, if the corresponding CI workflows are configured correspondingly (as they should).
+
+
+## Requirements
+
+* There must be an identifier in the Git tag names for releases, because Git tags are global for a Git repository, i.e., one cannot use the same tag name multiple times.  Hence simply prepend the release version to the version proper with a slash (`/`) in between for that.
+* Have the regular `%version` from the spec file in the tag names, because that is how the RPMs built at GitHub are named.
+* [Non-requirement] It is very useful to also use `%release` in the Git tag names, but the classical use in the form of `%version-%release` does not work if both, SailfishOS-OBS and compiling using the unaltered spec file shall be supported.  Hence the `%release` string is used as tag prefix as denoted above.
+
+
+## Analysis of `tar_git`
+
+[Documented in the Storeman Wiki](https://github.com/storeman-developers/harbour-storeman/wiki/Analysis-of-tar_git).
