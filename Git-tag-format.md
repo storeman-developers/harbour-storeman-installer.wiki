@@ -9,7 +9,7 @@ Similarly alpha, beta or release candidate (rc) versions are tagged as `{alpha|b
 
 Note that the `Release:` field must always be altered for GitHub (i.e., no two `{alpha|beta|rc|release}N` releases are allowed to exist for the same `Version:`) to achieve the correct order of releases, while the SailfishOS-OBS will do that automatically, but separately for each OBS repository!
 
-`{alpha|beta|rc|release}` denotes the expected status of the software.  Hence other identifiers such as `adud` may be used to *not* trigger a build at GitHub and specific SailfishOS-OBS repositories, if the corresponding CI workflows are configured correspondingly (as they should).
+`{alpha|beta|rc|release}` denotes the expected status of the software.  Hence other status identifiers such as `adud` may be used to *not* trigger a build at GitHub and specific SailfishOS-OBS repositories, if the corresponding CI workflows are configured correspondingly (as they should).  Mind the sorting (`adud` < `alpha`).
 
 
 ## Requirements
